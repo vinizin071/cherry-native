@@ -56,7 +56,7 @@ class ThemeColours(unittest.TestCase):
         self.assertEqual(len(names), 15)
         for q in ('color', 'color-night'):
             for n in names:
-                f = RES / q / (n + '.xml')
+                f = RES / q / (('bn_surface' if n == 'bn_bg' else n) + '.xml')
                 self.assertTrue(f.is_file(), f)
                 self.assertIn('?attr/%s"' % attr_of(n), f.read_text(encoding='utf-8'), f)
 
