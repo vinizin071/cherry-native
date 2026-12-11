@@ -23,7 +23,7 @@ for c in ET.parse(X).getroot().iter('class'):
     d = {'since': cs, 'supers': [e.get('name') for e in c if e.tag in ('extends', 'implements')], 'm': {}, 'f': {}}
     for e in c:
         if e.tag == 'method': d['m'][e.get('name')] = api_level(e.get('since'), cs)
-        elif e.tag == 'field': d['f'][e.get('name')] = int(e.get('since', cs))
+        elif e.tag == 'field': d['f'][e.get('name')] = api_level(e.get('since'), cs)
     classes[c.get('name')] = d
 def since(cls, kind, name, seen=None):
     """The lowest API level at which cls has this member, itself or inherited; None when unknown"""
