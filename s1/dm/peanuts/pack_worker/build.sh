@@ -11,8 +11,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 [ -f "$INC/Python.h" ] || { echo "[RED] $INC has no Python.h"; exit 1; }
 [ -n "${ANDROID_NDK_HOME:-}" ] || { echo "[RED] set ANDROID_NDK_HOME"; exit 1; }
 BIN=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin | head -1)
+API=${ANDROID_API_LEVEL:-33}   # Legacy Android 10 builds set 29
 mkdir -p "$S/python/bin"
-"$BIN/clang" --target=aarch64-linux-android33 -O2 -Wall -ffile-prefix-map="$HERE"/=dm/peanuts/pack_worker/ -ffile-prefix-map="$INC"/=python3.14/ -fPIE -pie -I"$INC" -o "$S/python/bin/nxpack_worker" "$HERE/pack_worker.c" \
+"$BIN/clang" --target=aarch64-linux-android$API -O2 -Wall -ffile-prefix-map="$HERE"/=dm/peanuts/pack_worker/ -ffile-prefix-map="$INC"/=python3.14/ -fPIE -pie -I"$INC" -o "$S/python/bin/nxpack_worker" "$HERE/pack_worker.c" \
   -L"$S/lib" -lpython3.14 -Wl,-rpath,'$ORIGIN/../../lib' -Wl,-z,max-page-size=16384
 "$BIN/llvm-strip" --strip-debug "$S/python/bin/nxpack_worker"
 ls -l "$S/python/bin/nxpack_worker"
