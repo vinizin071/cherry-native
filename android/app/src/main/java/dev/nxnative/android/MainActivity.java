@@ -520,7 +520,7 @@ public final class MainActivity extends Activity {
         settingsButton.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         sb.addView(settingsButton);
         updateDot = new View(this);
-        updateDot.setBackground(Ui.round(Ui.col(this, R.color.bn_banana_deep), dp(999), Ui.col(this, R.color.bn_bg), dp(2)));
+        updateDot.setBackground(Ui.round(Ui.col(this, R.color.bn_banana_deep), dp(999), Ui.col(this, R.color.bn_surface), dp(2)));
         FrameLayout.LayoutParams dl = new FrameLayout.LayoutParams(dp(11), dp(11), android.view.Gravity.TOP | android.view.Gravity.END);
         sb.addView(updateDot, dl);
         dockRow.addView(sb);
@@ -539,7 +539,7 @@ public final class MainActivity extends Activity {
         TextView n = Ui.text(this, number, 10, R.color.bn_on_banana, 900);
         n.setGravity(Gravity.CENTER);
         n.setIncludeFontPadding(false);
-        n.setBackground(Ui.round(Ui.col(this, R.color.bn_banana), dp(999), Ui.col(this, R.color.bn_bg), dp(1)));
+        n.setBackground(Ui.round(Ui.col(this, R.color.bn_banana), dp(999), Ui.col(this, R.color.bn_surface), dp(1)));
         n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         f.addView(n, new FrameLayout.LayoutParams(dp(15), dp(15), Gravity.BOTTOM | Gravity.END));
         return f;
