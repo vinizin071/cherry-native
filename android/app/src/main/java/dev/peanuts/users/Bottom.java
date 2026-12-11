@@ -148,7 +148,7 @@ public final class Bottom implements DisplayManager.DisplayListener {
             dev.nxnative.android.Compat.edgeToEdge(getWindow());
             Context c = getContext();
             FrameLayout root = new FrameLayout(c);
-            root.setBackgroundColor(PUi.col(c, R.color.bn_bg));
+            root.setBackgroundColor(PUi.col(c, R.color.bn_surface));
             bg = new BananaBackgroundView(c);
             root.addView(bg, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             stage = new FrameLayout(c);
