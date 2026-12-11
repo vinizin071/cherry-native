@@ -1,0 +1,47 @@
+name: Build Cherry Native Legacy test APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+
+      - name: Build Android 10 Legacy test APK
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug \
+            -PnxFlavor=legacy \
+            -PnxApp=evolvedfix \
+            -PnxLabel="Cherry Native Legacy FIX" \
+            -PnxVersion=1.1.3-347-fix \
+            -PnxPackEngine=fake
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cherry-Native-Legacy-Android10-test
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 7
