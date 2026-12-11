@@ -50,7 +50,7 @@ public final class ThemePage extends Activity {
         super.onCreate(saved);
         if (getIntent().getBooleanExtra(CHANGED, false)) setResult(RESULT_OK);
         FrameLayout frame = new FrameLayout(this);
-        frame.setBackgroundColor(PUi.col(this, R.color.bn_bg));
+        frame.setBackgroundColor(PUi.col(this, R.color.bn_surface));
         frame.addView(new BananaBackgroundView(this), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(frame);
         LinearLayout content = PUi.page(this, frame, 900);
@@ -393,7 +393,7 @@ public final class ThemePage extends Activity {
             th.setTo(c.getTheme());
             Themes.colours(c, th, k);
             Resources r = c.getResources();
-            bg = r.getColor(R.color.bn_bg, th);
+            bg = r.getColor(R.color.bn_surface, th);
             tint = r.getColor(R.color.bn_tint, th);
             text = r.getColor(R.color.bn_text, th);
             accent = r.getColor(R.color.bn_accent, th);
