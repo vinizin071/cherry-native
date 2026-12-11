@@ -1,0 +1,103 @@
+name: Build Cherry Native Legacy full Android 10 APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      ANDROID_API_LEVEL: '29'
+      MSBuildEnableWorkloadResolver: 'false'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install build utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh ninja-build patch
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Build the real S1 packer stage for Android 10
+        run: |
+          set -euxo pipefail
+          zsh s1/peanuts/scripts/ondevice-stage.sh "$RUNNER_TEMP/cherry-stage" all
+          STAGE="$RUNNER_TEMP/cherry-stage/stage"
+          test -f "$STAGE/lib/libdmsh_xlate.so"
+          cp "$STAGE/lib/libdmsh_xlate.so" "$STAGE/lib/libdmsh_xlate_s1.so"
+
+      - name: Build the main Cherry shader translator
+        run: |
+          set -euxo pipefail
+          zsh dm/gfx/tools/dmsh_xlate_android/build.sh "$RUNNER_TEMP/cherry-main-xlate" lib
+          cp "$RUNNER_TEMP/cherry-main-xlate/lib/libdmsh_xlate.so" "$RUNNER_TEMP/cherry-stage/stage/lib/libdmsh_xlate.so"
+          python3 dm/gfx/tools/xlate_tree.py --check-lib "$RUNNER_TEMP/cherry-stage/stage/lib/libdmsh_xlate.so"
+          python3 s1/dm/gfx/tools/xlate_tree.py --check-lib "$RUNNER_TEMP/cherry-stage/stage/lib/libdmsh_xlate_s1.so"
+
+      - name: Verify all native packer components
+        run: |
+          set -euxo pipefail
+          STAGE="$RUNNER_TEMP/cherry-stage/stage"
+          for f in \
+            lib/libpython3.14.so lib/libnxpack.so lib/libzbicdec.so lib/libcra.so \
+            lib/libdmsh_xlate.so lib/libdmsh_xlate_s1.so lib/libSPIRV-Tools-shared.so \
+            lib/libdmsh_spvn.so lib/libdmsh_rwspin.so lib/libunoodle.so \
+            python/lib/python3.14/os.py python/bin/nxpack_worker \
+            python/lib/python3.14/site-packages/lz4/frame/__init__.py \
+            python/lib/python3.14/lib-dynload/_nxyaz0.cpython-314-aarch64-linux-android.so \
+            python/lib/python3.14/lib-dynload/_nxaes.cpython-314-aarch64-linux-android.so; do
+            test -f "$STAGE/$f" || { echo "Missing packer component: $f"; exit 1; }
+          done
+          du -sh "$STAGE" "$STAGE/lib" "$STAGE/python"
+
+      - name: Build full Legacy APK with the real packer
+        working-directory: android/app
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon --stacktrace apk \
+            -PnxFlavor=legacy \
+            -PnxApp=evolvedfix \
+            -PnxLabel="Cherry Native Legacy Android 10" \
+            -PnxVersion=1.1.3-347-full \
+            -PnxMinSdk=29 \
+            -PnxPackEngine=native \
+            -PnxPackStage="$RUNNER_TEMP/cherry-stage/stage" \
+            -x zeldaEnvCheck
+
+      - name: Check APK Java API compatibility
+        run: |
+          APK="$(find android/app/out -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          python3 s1/peanuts/scripts/check-min-api.py "$APK" 29
+          ls -lh "$APK"
+
+      - name: Upload full APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cherry-Native-Legacy-Android10-FULL
+          path: android/app/out/*.apk
+          if-no-files-found: error
+          retention-days: 14
