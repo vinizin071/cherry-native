@@ -105,9 +105,9 @@ jobs:
           "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'29'"
           # Unlike dexdump, Android Lint understands Build.VERSION.SDK_INT guards and flags
           # NewApi calls that can actually execute below their required Android version.
+          ls -lh "$APK"
           cd android/app
           ./gradlew --no-daemon --stacktrace lintRelease -x zeldaEnvCheck
-          ls -lh "$APK"
 
       - name: Upload full APK
         uses: actions/upload-artifact@v4
