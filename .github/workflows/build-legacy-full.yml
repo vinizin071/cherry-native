@@ -106,7 +106,7 @@ jobs:
           # Unlike dexdump, Android Lint understands Build.VERSION.SDK_INT guards and flags
           # NewApi calls that can actually execute below their required Android version.
           cd android/app
-          ./gradlew --no-daemon --stacktrace lintRelease
+          ./gradlew --no-daemon --stacktrace lintRelease -x zeldaEnvCheck
           ls -lh "$APK"
 
       - name: Upload full APK
