@@ -11,8 +11,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - name: Check out source
+      - name: Check out Android 10 fix
         uses: actions/checkout@v4
+        with:
+          ref: fix/android10-window-background
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -29,11 +31,24 @@ jobs:
         run: |
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
 
+      - name: Configure Maven Central mirror
+        run: |
+          cat > "$RUNNER_TEMP/maven-mirror.init.gradle" <<'EOF'
+          allprojects {
+              repositories {
+                  maven {
+                      name = "GoogleMavenCentralMirror"
+                      url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+                  }
+              }
+          }
+          EOF
+
       - name: Build Android 10 Legacy test APK
         working-directory: android/app
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleDebug \
+          ./gradlew --no-daemon --max-workers=2 --init-script "$RUNNER_TEMP/maven-mirror.init.gradle" assembleDebug \
             -PnxFlavor=legacy \
             -PnxApp=evolvedfix \
             -PnxLabel="Cherry Native Legacy FIX" \
