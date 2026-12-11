@@ -94,11 +94,18 @@ jobs:
             -PnxPackStage="$RUNNER_TEMP/cherry-stage/stage" \
             -x zeldaEnvCheck
 
-      - name: Check APK Java API compatibility
+      - name: Check Android 10 API compatibility with Android Lint
         run: |
+          set -euxo pipefail
           APK="$(find android/app/out -maxdepth 1 -name '*.apk' -print -quit)"
           test -n "$APK"
-          python3 s1/peanuts/scripts/check-min-api.py "$APK" 29
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'29'"
+          # Unlike dexdump, Android Lint understands Build.VERSION.SDK_INT guards and flags
+          # NewApi calls that can actually execute below their required Android version.
+          cd android/app
+          ./gradlew --no-daemon --stacktrace lintRelease
           ls -lh "$APK"
 
       - name: Upload full APK
