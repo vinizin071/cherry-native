@@ -345,7 +345,7 @@ final class Ui {
         // consumes the insets, so the listener below never ran and the column had no gutter and no width limit (cards from edge to edge on Android 13)
         dev.nxnative.android.Compat.edgeToEdge(a.getWindow());
         View scrim = new View(a);
-        scrim.setBackgroundColor((col(a, R.color.bn_bg) & 0x00FFFFFF) | 0xEE000000);
+        scrim.setBackgroundColor((col(a, R.color.bn_surface) & 0x00FFFFFF) | 0xEE000000);
         ScrollView scroll = fixed ? new FixedScroll(a) : new ScrollView(a);
         scroll.setFillViewport(true);
         if (fixed) scroll.setVerticalScrollBarEnabled(false);
