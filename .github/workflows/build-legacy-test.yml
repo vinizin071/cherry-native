@@ -2,6 +2,10 @@ name: Build Cherry Native Legacy test APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-legacy-test.yml'
 
 permissions:
   contents: read
