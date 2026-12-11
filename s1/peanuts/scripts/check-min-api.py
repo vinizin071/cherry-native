@@ -14,12 +14,15 @@ def newest(pattern):
     return found[-1] if found else sys.exit('[RED] not in the SDK: ' + pattern)
 X = newest('platforms/android-*/data/api-versions.xml')
 DEXDUMP = newest('build-tools/*/dexdump')
+def api_level(value, default):
+    """Read SDK metadata levels such as '29' or '37.0'."""
+    return int(float(value if value is not None else default))
 classes = {}
 for c in ET.parse(X).getroot().iter('class'):
-    cs = int(c.get('since', '1'))
+    cs = api_level(c.get('since'), '1')
     d = {'since': cs, 'supers': [e.get('name') for e in c if e.tag in ('extends', 'implements')], 'm': {}, 'f': {}}
     for e in c:
-        if e.tag == 'method': d['m'][e.get('name')] = int(e.get('since', cs))
+        if e.tag == 'method': d['m'][e.get('name')] = api_level(e.get('since'), cs)
         elif e.tag == 'field': d['f'][e.get('name')] = int(e.get('since', cs))
     classes[c.get('name')] = d
 def since(cls, kind, name, seen=None):
