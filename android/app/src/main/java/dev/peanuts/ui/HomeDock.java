@@ -198,7 +198,7 @@ final class HomeDock extends FrameLayout {
         if (frame == null || inPage == null || copy == null) return;
         Context c = getContext();
         pinned = new FrameLayout(c);
-        pinned.setBackgroundColor((PUi.col(c, R.color.bn_bg) & 0x00FFFFFF) | 0xF2000000);
+        pinned.setBackgroundColor((PUi.col(c, R.color.bn_surface) & 0x00FFFFFF) | 0xF2000000);
         int side = watched != null ? watched.getPaddingLeft() : PUi.dp(c, 20);
         pinned.setPadding(side - PUi.dp(c, 4), 0, side, PUi.dp(c, 2));
         pinned.setElevation(PUi.dp(c, 3));
