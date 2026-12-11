@@ -55,6 +55,7 @@ jobs:
           STAGE="$RUNNER_TEMP/cherry-stage/stage"
           test -f "$STAGE/lib/libdmsh_xlate.so"
           cp "$STAGE/lib/libdmsh_xlate.so" "$STAGE/lib/libdmsh_xlate_s1.so"
+          echo "NX_PACK_STAGE=$STAGE" >> "$GITHUB_ENV"
 
       - name: Build the main Cherry shader translator
         run: |
