@@ -5,10 +5,10 @@
          checks that the other items stay upstream's: re-copy them when upstream changes its theme -->
     <style name="Theme.Banana" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:colorPrimary">@color/bn_banana</item>
-        <item name="android:colorPrimaryDark">@color/bn_bg</item>
+        <item name="android:colorPrimaryDark">@color/bn_surface</item>
         <item name="android:colorAccent">@color/bn_accent</item>
         <item name="android:colorControlActivated">@color/bn_accent</item>
-        <item name="android:colorBackground">@color/bn_bg</item>
+        <item name="android:colorBackground">@color/bn_surface</item>
         <item name="android:windowBackground">#FFF5F2EA</item>
         <item name="android:textColorPrimary">@color/bn_text</item>
         <item name="android:textColorSecondary">@color/bn_text_2</item>
