@@ -115,7 +115,7 @@ public final class ControllersActivity extends Activity implements InputManager.
         gamePlayers = getIntent().getIntArrayExtra("players");
         if (saved != null) { player = saved.getInt("player"); int m = saved.getInt("mode"); mode = m == BUTTONS || m == STICKS || m == TEST ? m : PAGE; }
         LinearLayout root = new LinearLayout(this);
-        root.setBackgroundColor(PUi.col(this, R.color.bn_bg));
+        root.setBackgroundColor(PUi.col(this, R.color.bn_surface));
         frame = new FrameLayout(this);
         bananas = new BananaBackgroundView(this);
         frame.addView(bananas, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
