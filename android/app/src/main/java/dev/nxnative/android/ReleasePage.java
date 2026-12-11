@@ -40,7 +40,7 @@ final class ReleasePage {
         if (host == null) return;
         FrameLayout overlay = new FrameLayout(a);
         overlay.setClickable(true);   // the page under it gets no touches
-        overlay.setBackgroundColor(Ui.col(a, R.color.bn_bg));
+        overlay.setBackgroundColor(Ui.col(a, R.color.bn_surface));
         overlay.addView(new BananaBackgroundView(a), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         LinearLayout root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -69,7 +69,7 @@ final class ReleasePage {
         line.setBackgroundColor(Ui.col(a, R.color.bn_card_stroke));
         root.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 1)));
         LinearLayout bar = Ui.row(a);
-        bar.setBackgroundColor(Ui.col(a, R.color.bn_bg));
+        bar.setBackgroundColor(Ui.col(a, R.color.bn_surface));
         bar.addView(Ui.button(a, Tx.s(R.string.settings_update_stop_notify), Ui.Kind.TONAL, v -> { Prefs.of(a).edit().putBoolean("update_notify_off", true).apply(); close.run(); }), Ui.weight());   // 329: no notice at start until a check by hand
         bar.addView(new View(a), new LinearLayout.LayoutParams(Ui.dp(a, 12), 1));
         bar.addView(Ui.button(a, Tx.s(R.string.settings_later), Ui.Kind.TONAL, v -> close.run()), Ui.weight());
