@@ -40,7 +40,7 @@ public final class PrepareCover extends FrameLayout {
     public PrepareCover(Activity a, String titleId, String name, String driver, Runnable playAnyway, Runnable close) {
         super(a);
         setClickable(true);   // nothing under it takes a touch
-        setBackgroundColor(PUi.col(a, R.color.bn_bg));
+        setBackgroundColor(PUi.col(a, R.color.bn_surface));
         back = new BananaBackgroundView(a);
         addView(back, new LayoutParams(-1, -1));
         back.setRunning(true);
