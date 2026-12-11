@@ -64,7 +64,7 @@ public final class ReadinessActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         FrameLayout frame = new FrameLayout(this);
-        frame.setBackgroundColor(Ui.col(this, R.color.bn_bg));
+        frame.setBackgroundColor(Ui.col(this, R.color.bn_surface));
         setContentView(frame);
         LinearLayout content = Ui.page(this, frame, 640);   // the same gutter, width and header as the launcher's pages
         content.addView(Ui.header(this, Ui.back(this, v -> leave()), Tx.s(R.string.ready_readiness_check), null));
