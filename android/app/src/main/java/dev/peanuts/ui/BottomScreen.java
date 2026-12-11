@@ -113,11 +113,11 @@ public final class BottomScreen {
 
     /** A face button's glyph as the bottom screen draws it (Settings' X): the key in the page's colour on an accent disc */
     static Drawable keyGlyph(Context c, String key, int diameterDp) {
-        return new BottomPanel.KeyGlyph(c, key, PUi.col(c, R.color.bn_accent), PUi.col(c, R.color.bn_bg), diameterDp);
+        return new BottomPanel.KeyGlyph(c, key, PUi.col(c, R.color.bn_accent), PUi.col(c, R.color.bn_surface), diameterDp);
     }
 
     public static Drawable settingsGlyph(Context c, int diameterDp) {
-        return new BottomPanel.KeyGlyph(c, "X", PUi.col(c, R.color.bn_accent), PUi.col(c, R.color.bn_bg), diameterDp);
+        return new BottomPanel.KeyGlyph(c, "X", PUi.col(c, R.color.bn_accent), PUi.col(c, R.color.bn_surface), diameterDp);
     }
 
     // ---- Hooks ----
