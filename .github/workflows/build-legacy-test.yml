@@ -34,12 +34,15 @@ jobs:
       - name: Configure Maven Central mirror
         run: |
           cat > "$RUNNER_TEMP/maven-mirror.init.gradle" <<'EOF'
-          allprojects {
-              repositories {
+          settingsEvaluated { settings ->
+              settings.dependencyResolutionManagement.repositories.clear()
+              settings.dependencyResolutionManagement.repositories {
+                  google()
                   maven {
                       name = "GoogleMavenCentralMirror"
                       url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
                   }
+                  mavenCentral()
               }
           }
           EOF
